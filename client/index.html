@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="tool-group">
+      <label for="colorPicker">Color:</label>
+      <input type="color" id="colorPicker" value="#000000">
+    </div>
+    <div class="tool-group">
+      <label for="strokeWidth">Width:</label>
+      <input type="range" id="strokeWidth" min="1" max="50" value="5">
+      <span id="strokeValue">5</span>
+    </div>
+    <div class="tool-group">
+      <button id="brushBtn" class="tool-btn active">Brush</button>
+      <button id="eraserBtn" class="tool-btn">Eraser</button>
+    </div>
+    <div class="tool-group">
+      <button id="undoBtn">Undo</button>
+      <button id="redoBtn">Redo</button>
+    </div>
+    <div class="tool-group theme-toggle-group">
+      <label class="theme-switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider round"></span>
+      </label>
+      <label for="themeToggle">Dark</label>
+    </div>
+    </div>
+
+  <div id="userList">
+    <h3>Online Users</h3>
+  </div>
+
+  <canvas id="mainCanvas"></canvas>
+  <canvas id="tempCanvas"></canvas>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="canvas.js"></script>
+  <script src="websocket.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
