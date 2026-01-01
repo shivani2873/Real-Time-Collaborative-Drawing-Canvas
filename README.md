@@ -1,64 +1,56 @@
-Collaborative Canvas – Real-Time Drawing Application
+# Collaborative Canvas Project
 
-This project is a multi-user, real-time collaborative drawing application that allows multiple users to draw simultaneously on a shared canvas. It is built using Node.js, Express, Socket.io, and Vanilla JavaScript, leveraging the HTML5 Canvas API for rendering.
+This is a multi-user, real-time drawing application built with Node.js, Express, Socket.io, and pure Vanilla JavaScript with HTML5 Canvas.
 
-Project Overview
+## Features
 
-The application enables users to connect to a single shared canvas where all drawing actions are synchronized in real time. Any user’s drawing updates are instantly visible to all connected participants, creating a smooth collaborative experience similar to online whiteboarding tools.
+* **Real-time Drawing:** See other users draw in real-time.
+* **Multi-user Support:** Multiple users can draw on the same canvas.
+* **Drawing Tools:** Brush, Eraser, Color Picker, and Stroke Width adjuster.
+* **Live Cursors:** See where other users' cursors are on the canvas.
+* **Global Undo/Redo:** Any user can undo or redo the *globally* last drawing operation.
+* **User List:** See a list of all currently connected users and their assigned colors.
 
-Key Features
+## Setup & Running
 
-Real-Time Synchronization
-All drawing actions are broadcast instantly using WebSockets, ensuring minimal latency between users.
+1.  **Clone the repository:**
+    ```bash
+    git clone <your-repo-url>
+    cd collaborative-canvas
+    ```
 
-Multi-User Collaboration
-Multiple users can draw on the same canvas at the same time without conflicts.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-Drawing Tools
-Includes a brush tool, eraser, color selection, and adjustable stroke width for flexible drawing.
+3.  **Start the server:**
+    ```bash
+    npm start
+    ```
 
-Live Cursor Tracking
-Users can see the real-time cursor positions of other participants, improving collaboration awareness.
+4.  **Open the application:**
+    Open `http://localhost:3000` in your browser.
 
-Global Undo & Redo
-Undo and redo operations work globally. Any user can undo or redo the most recent drawing action performed by any participant.
+## How to Test
 
-Active User List
-Displays a list of currently connected users along with their assigned colors for easy identification.
+To test the multi-user functionality, open `http://localhost:3000` in two or more separate browser windows (or tabs). Draw in one window and observe the changes instantly appear in the others.
 
-How It Works (High-Level)
+Test the global undo/redo by having User A draw, then User B draw. If User A clicks "Undo," it will undo User B's drawing (the last global operation).
 
-Server Side:
-The server maintains the drawing state and broadcasts drawing events using Socket.io.
+## Known Limitations
 
-Client Side:
-The canvas captures user interactions and emits drawing events to the server, which are then synchronized across all connected clients.
+* **No Persistence:** The drawing history is stored in server memory. If the server restarts, all drawings are lost.
+* **Basic Eraser:** The "eraser" is simply a white-colored brush. It does not "erase" in the traditional sense but rather paints over existing lines.
+* **Resize Handling:** On window resize, the canvas clears and must be repopulated by the server. This implementation is basic and relies on the server sending the full history again (which we simulate by re-connecting, but a dedicated `request_history` event would be more robust).
+* **No Rooms:** All users connect to a single, global canvas.
 
-State Management:
-Drawing history is stored in server memory to support features like global undo/redo and canvas re-synchronization.
+## Time Spent
 
-Known Limitations
+*(This is a placeholder. You should fill in the actual time you spent.)*
 
-No Persistent Storage
-The drawing state exists only in server memory and resets if the server restarts.
-
-Basic Eraser Implementation
-The eraser works by drawing over strokes with a background color rather than performing true pixel removal.
-
-Canvas Resize Handling
-Resizing the browser clears the canvas and requires reloading the drawing history from the server.
-
-Single Global Canvas
-The application does not currently support multiple rooms or separate canvases.
-
-Time Investment
-
-Estimated Development Time: 6–8 hours
-
-Backend setup and WebSocket state handling
-
-Canvas rendering and drawing logic
-
-Real-time event synchronization
-
-UI styling and documentation
+**Estimated Time:** Approximately 6-8 hours.
+* **Server Setup (Node, Socket.io, State):** 2 hours
+* **Client Canvas Logic (Dual Canvas, Drawing):** 3 hours
+* **Client WebSocket Logic (Events, Throttling):** 1.5 hours
+* **UI/Styling & Documentation:** 1.5 hours
